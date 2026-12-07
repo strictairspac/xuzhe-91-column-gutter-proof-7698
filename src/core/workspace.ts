@@ -1,7 +1,9 @@
 import config from '../../brief.json'
 
 export const meta = config
-export const routes = ['/', '/records', '/workbench', '/handoff', '/compare'] as const
+export const routes = ['/', '/records', '/workbench', '/proofs', '/handoff', '/compare'] as const
+/** 导航标题与路由一一对应；页样台账为本任务新增模块，不在 brief 的五个原始模块内。 */
+export const navLabels = ['副刊版样', '图文顺序簿', '栏距容量试校', '页样台账', '付印交接', '演算对照'] as const
 export const roles = [
   { value: 'operator', label: '录入员' },
   { value: 'reviewer', label: '复核员' },

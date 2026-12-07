@@ -13,5 +13,6 @@ export const controls:Field[] = [
 export const scenarios:Scenario[] = [
   {name:'双栏初排档',description:'保留双栏和两页，采用口述稿常用字号。',values:{width:170,height:221,columns:2,gutter:6,char:4,line:5,fragment:2,pages:2}},
   {name:'三栏短版',description:'压成单页三栏插页，复核文块溢出和孤行。',values:{width:136,height:87,columns:3,gutter:8,char:4.5,line:6,fragment:3,pages:1}},
+  {name:'窄双栏压版',description:'改大导语字数后压一版窄双栏单页，按块顺序定位最早超出版心的一块。',values:{width:150,height:170,columns:2,gutter:6,char:4,line:5,fragment:2,pages:1}},
   {name:'活动大字单页',description:'改成宽双栏并增大行距，再查结尾是否需要移版。',values:{width:180,height:179,columns:2,gutter:7,char:5.8,line:7,fragment:2,pages:1}},
 ]

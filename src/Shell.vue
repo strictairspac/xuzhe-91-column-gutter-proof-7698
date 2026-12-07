@@ -1,21 +1,23 @@
 <script setup lang="ts">
-import { ref } from 'vue'
+import { onMounted, ref } from 'vue'
 import type { Role } from './core/types'
-import { meta, roles, routes } from './core/workspace'
+import { meta, navLabels, roles, routes } from './core/workspace'
 import { useWorkspace, workspace } from './store'
+import { runE2eHook } from './core/e2e-hook'
 
 const app = useWorkspace()
 const error = ref('')
 function updateRole(event: Event) {
   error.value = workspace.role((event.target as HTMLSelectElement).value as Role)
 }
+onMounted(() => { void runE2eHook() })
 </script>
 
 <template>
   <div class="shell">
     <header class="masthead">
       <RouterLink class="brand" to="/"><span class="brand-mark" aria-hidden="true">{{ meta.brand.slice(0, 1) }}</span>{{ meta.brand }}</RouterLink>
-      <nav aria-label="业务模块"><RouterLink v-for="(path, index) in routes" :key="path" :to="path">{{ meta.modules[index] }}</RouterLink></nav>
+      <nav aria-label="业务模块"><RouterLink v-for="(path, index) in routes" :key="path" :to="path">{{ navLabels[index] }}</RouterLink></nav>
       <label class="switch-role">演示身份<select :value="app.state.role" @change="updateRole">
         <option v-for="item in roles" :key="item.value" :value="item.value">{{ item.label }}</option>
       </select></label>

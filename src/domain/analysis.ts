@@ -72,10 +72,11 @@ export function evaluate(items:Item[],parameters:Parameters):Result {
     for (const where of placed) preview(where,item.name,missing||lone)
     const positions=placed.map(part=>`第 ${part.page+1} 页·第 ${part.column+1} 栏${part.span>1?`起跨 ${part.span} 栏`:''} ${part.lines} 行`)
     findings.push({id:item.id,title:item.name,detail:`${positions.join('、')||'无可容纳位置'}${missing?` · 未排 ${remaining} 行`:lone?' · 跨栏首段或末段行数不足':''}`,
-      value:missing?'需要增容':lone?'需调整断点':`${lines} 行已排`,tone:missing||lone?'warn':'good'})
+      value:missing?'需要增容':lone?'需调整断点':`${lines} 行已排`,tone:missing||lone?'warn':'good',remainingLines:remaining,positions})
     marks.push({label:item.name,value:placed.reduce((sum,part)=>sum+part.height,0),group:item.group})
   }
   const firstPage=valid?Math.max(...surface[0]):0
+  const firstOverflow=valid?findings.find(finding=>finding.value==='需要增容'):undefined
   return {
     headline:!items.length?'待录入图文顺序':!valid?'请核对版心几何':unplaced||issues?'版心容量需调整':orphans?'段落断点需调整':'图文均能排入版心',
     summary:valid?`每栏 ${show(colWidth)} mm，单栏每行约 ${Math.floor(colWidth/char)} 字，版样从第 1 页开始。`:'确认栏数、页面数并预留至少一行一字的空间。',
@@ -85,6 +86,7 @@ export function evaluate(items:Item[],parameters:Parameters):Result {
       {label:'首页最大占高',value:valid?`${show(firstPage)} / ${height} mm`:'—',detail:'从首页各栏取最大值'},
     ],
     findings,
+    firstOverflow,
     plot:{title:'首页分栏占位与各块排版高度',unit:'mm',variant:'bars',marks,layout:valid&&blocks.length?{width,height,blocks}:undefined},
   }
 }
